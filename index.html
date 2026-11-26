@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Sayang ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffe0ec, #ffc2d8, #fff0f5);
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: #a83262;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.card {
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(15px);
+    width: 100%;
+    max-width: 550px;
+    padding: 40px 25px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 15px 50px rgba(190,70,120,0.2);
+    border: 2px solid white;
+    animation: muncul 1.2s ease;
+}
+
+@keyframes muncul {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    font-size: 35px;
+    margin-bottom: 15px;
+    color: #e75480;
+}
+
+.subtitle {
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.heart {
+    font-size: 90px;
+    cursor: pointer;
+    display: inline-block;
+    animation: detak 1s infinite;
+    margin: 15px;
+}
+
+@keyframes detak {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+button {
+    border: none;
+    background: linear-gradient(45deg, #ff69a5, #ff91bb);
+    color: white;
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 8px;
+    box-shadow: 0 5px 15px #f5a5c4;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    background: #e75480;
+}
+
+.love-letter {
+    display: none;
+    background: #fff0f5;
+    border-radius: 20px;
+    padding: 25px;
+    margin-top: 25px;
+    line-height: 2;
+    animation: muncul 0.8s ease;
+}
+
+.love-letter h2 {
+    color: #e75480;
+    margin-bottom: 15px;
+}
+
+footer {
+    margin-top: 30px;
+    font-size: 13px;
+    color: #c75b83;
+}
+
+.floating {
+    position: fixed;
+    bottom: -30px;
+    font-size: 25px;
+    pointer-events: none;
+    animation: terbang 6s linear forwards;
+}
+
+@keyframes terbang {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+#pesan {
+    margin-top: 20px;
+    font-weight: bold;
+    min-height: 25px;
+}
+
+@media(max-width: 480px) {
+    h1 { font-size: 28px; }
+    .card { padding: 30px 18px; }
+    .heart { font-size: 75px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card">
+
+        <h1>Hai, Sayangku! 💗</h1>
+
+        <p class="subtitle">
+            Ada seseorang yang ingin menyampaikan sesuatu
+            untuk orang paling spesial di hatinya...
+        </p>
+
+        <div class="heart" onclick="klikHati()">❤️</div>
+
+        <p><b>Kamu tahu siapa orangnya?</b></p>
+
+        <p style="margin-top:10px">
+            Tentu saja, itu adalah kamu! 🥺
+        </p>
+
+        <br>
+
+        <button onclick="bukaSurat()">
+            💌 Buka Surat Cinta
+        </button>
+
+        <button onclick="kasihHati()">
+            ❤️ Kirim Cinta
+        </button>
+
+        <div class="love-letter" id="surat">
+            <h2>Untuk Sayang Tersayang 💕</h2>
+
+            SEMOGA CEPET LUPAIN KAKAK
+        </div>
+
+        <div id="pesan"></div>
+
+        <footer>
+            Dibuat dengan sepenuh hati ❤️<br>
+            Dari Alif Untuk Sovy.
+        </footer>
+
+    </div>
+</div>
+
+<script>
+function bukaSurat() {
+    let surat = document.getElementById("surat");
+
+    if (surat.style.display === "block") {
+        surat.style.display = "none";
+    } else {
+        surat.style.display = "block";
+        surat.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest"
+        });
+    }
+}
+
+function klikHati() {
+    document.getElementById("pesan").innerHTML =
+        "Awww! Ada cinta yang dikirim untukmu! 🥰❤️";
+
+    buatHati();
+}
+
+function kasihHati() {
+    document.getElementById("pesan").innerHTML =
+        "💗 alif ontran!";
+
+    for(let i = 0; i < 10; i++) {
+        setTimeout(buatHati, i * 150);
+    }
+}
+
+function buatHati() {
+    let hati = document.createElement("div");
+
+    hati.className = "floating";
+    hati.innerHTML = ["❤️","💕","💗","💖","💘","🌸"][
+        Math.floor(Math.random() * 6)
+    ];
+
+    hati.style.left = Math.random() * 100 + "vw";
+    hati.style.animationDuration =
+        (Math.random() * 3 + 4) + "s";
+
+    document.body.appendChild(hati);
+
+    setTimeout(() => {
+        hati.remove();
+    }, 7000);
+}
+
+setInterval(buatHati, 900);
+</script>
+
+</body>
+</html>
